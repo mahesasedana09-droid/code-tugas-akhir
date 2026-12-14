@@ -17,8 +17,8 @@
     <meta name="robots" content="noindex">
     <title>{{ $title }} · Matsu Printing</title>
     <meta name="theme-color" content="#1F3A68">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
+    <link rel="icon" href="{{ asset('img/logo-mark.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
 </head>
 <body>
 <main class="err-page">

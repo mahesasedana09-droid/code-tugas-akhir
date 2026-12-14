@@ -53,6 +53,24 @@ class PriceEstimatorTest extends TestCase
         $this->assertEquals(76, $this->estimator->calculate($stiker, 7, 1, 3.3, 3.3));
     }
 
+    public function test_pembulatan_ukuran_ke_atas_ke_kelipatan_produk(): void
+    {
+        $spanduk = new Product(['price_unit' => 'm2', 'size_rounding' => 0.5]);
+
+        $this->assertSame(2.5, $spanduk->roundSize(2.3));
+        $this->assertSame(1.0, $spanduk->roundSize(0.8));
+        $this->assertSame(1.5, $spanduk->roundSize(1.5));   // sudah kelipatan, tidak berubah
+        $this->assertSame(3.0, $spanduk->roundSize(3));
+        $this->assertSame(0.5, $spanduk->roundSize(0.01));
+
+        // Contoh pemilik: 2,3 m × 0,8 m dihitung 2,5 m × 1 m.
+        $this->assertEquals(62500, $this->estimator->calculate($spanduk, 25000, 1, 2.3, 0.8));
+
+        $tanpa = new Product(['price_unit' => 'm2']);
+        $this->assertSame(2.3, $tanpa->roundSize(2.3));
+        $this->assertEquals(46000, $this->estimator->calculate($tanpa, 25000, 1, 2.3, 0.8));
+    }
+
     public function test_satuan_jumlah_mengikuti_satuan_harga_produk(): void
     {
         $this->assertSame('lembar', $this->estimator->quantityUnit(new Product(['price_unit' => 'm2'])));

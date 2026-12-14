@@ -62,7 +62,7 @@
         </div>
         <div class="pgrid">
             @foreach ($featured as $product)
-                @include('partials.product-card', ['product' => $product, 'badge' => $product->is_featured ? 'Terlaris' : null])
+                @include('partials.product-card', ['product' => $product, 'badge' => $product->is_featured ? 'Unggulan' : null])
             @endforeach
         </div>
 

@@ -1,6 +1,8 @@
 @extends('layouts.public', [
     'active' => 'catalog',
     'title' => $product->name,
+    'description' => $product->description ? \Illuminate\Support\Str::limit($product->description, 150) : null,
+    'ogImage' => $product->imageUrl(),
     'back' => ['url' => route('catalog'), 'title' => 'Detail Produk'],
 ])
 
@@ -44,7 +46,7 @@
             <div class="est-title"><x-icon name="calc" :size="18" /> Estimasi Harga</div>
 
             @if ($product->activeMaterials->isEmpty() || $outlets->isEmpty())
-                <div class="note">Pilihan bahan untuk produk ini belum tersedia. Silakan tanyakan harga kepada admin.</div>
+                <div class="note">Estimasi otomatis belum tersedia untuk produk ini karena harganya dihitung langsung oleh admin. Silakan tanyakan harga kepada admin.</div>
                 <a href="{{ wa_link('Halo Admin Matsu Printing, saya ingin menanyakan harga '.$product->name.'.') }}" target="_blank" rel="noopener" class="btn bw btn-block" style="margin-top:14px"><x-wa-icon /> Tanya Admin</a>
             @else
                 <form action="{{ route('estimate', $product) }}" method="get" novalidate data-estimate>
@@ -96,7 +98,7 @@
                     @unless ($area)
                         <div class="note">Kartu nama dihitung per kotak sehingga kolom panjang dan lebar tidak ditampilkan.</div>
                     @else
-                        <div class="hint">Gunakan satuan {{ $u === 'm' ? 'meter (m)' : 'sentimeter (cm)' }}. Desimal boleh memakai koma, contoh 1,5.</div>
+                        <div class="hint">Gunakan satuan {{ $u === 'm' ? 'meter (m)' : 'sentimeter (cm)' }}. Desimal boleh memakai koma, contoh 1,5.@if ($product->sizeRounding()) Ukuran dibulatkan ke atas ke kelipatan {{ angka($product->sizeRounding()) }} {{ $u }}.@endif @if ($product->minUnitPrice()) Harga per buah minimal {{ rupiah($product->minUnitPrice()) }}; ukuran yang terlalu kecil tidak dapat dikerjakan.@endif</div>
                     @endunless
 
                     <button type="submit" class="btn bp btn-block" style="margin-top:16px"><x-icon name="calc" :size="18" /> Hitung Estimasi</button>

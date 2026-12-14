@@ -9,12 +9,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ isset($title) ? $title.' · ' : '' }}Matsu Printing</title>
-    <meta name="description" content="Katalog elektronik Matsu Printing: cek estimasi harga spanduk, stiker, reklame, dan kartu nama secara langsung.">
+    @php $metaDescription = $description ?? 'Katalog elektronik Matsu Printing: cek estimasi harga spanduk, stiker, reklame, dan kartu nama secara langsung.'; @endphp
+    <meta name="description" content="{{ $metaDescription }}">
+    {{-- Pratinjau tautan saat dibagikan, misalnya di WhatsApp. --}}
+    <meta property="og:site_name" content="Matsu Printing">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="{{ isset($title) ? $title.' · ' : '' }}Matsu Printing">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $ogImage ?? asset('img/logo.png') }}">
     <meta name="theme-color" content="#1F3A68">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('img/logo-mark.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
 </head>
 <body>
 <div class="site">

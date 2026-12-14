@@ -73,6 +73,30 @@ class ProdukTest extends TestCase
         $this->get('/produk/spanduk-kain')->assertOk()->assertSee('Spanduk berbahan kain yang ringan.')->assertSee('Jahit tepi');
     }
 
+    public function test_foto_besar_diperkecil_dan_disimpan_sebagai_jpg(): void
+    {
+        $this->post('/admin/produk', $this->isian(['image' => UploadedFile::fake()->image('foto-hp.png', 3000, 2000)]));
+
+        $produk = Product::where('name', 'Spanduk Kain')->firstOrFail();
+        $this->gambarUji[] = $produk->image;
+
+        $this->assertStringEndsWith('.jpg', $produk->image);
+        [$lebar, $tinggi] = getimagesize(public_path('uploads/produk/'.$produk->image));
+        $this->assertSame(1200, $lebar);
+        $this->assertSame(800, $tinggi);
+    }
+
+    public function test_halaman_produk_memuat_pratinjau_tautan_untuk_whatsapp(): void
+    {
+        $this->post('/admin/produk', $this->isian(['image' => UploadedFile::fake()->image('spanduk.jpg', 600, 400)]));
+        $produk = Product::where('name', 'Spanduk Kain')->firstOrFail();
+        $this->gambarUji[] = $produk->image;
+
+        $this->get('/produk/spanduk-kain')
+            ->assertSee('<meta property="og:title" content="Spanduk Kain · Matsu Printing">', false)
+            ->assertSee('<meta property="og:image" content="'.$produk->imageUrl().'">', false);
+    }
+
     public function test_a03_mengubah_produk_dan_perubahan_tampil_di_katalog(): void
     {
         $produk = $this->produk('Papan Reklame');

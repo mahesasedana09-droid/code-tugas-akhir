@@ -5,18 +5,22 @@ A-01 s.d. A-05 (admin cabang) pada Tabel 2.7 proposal.
 
 ## 1. Sebelum UAT (wajib)
 
-1. **Isi data final.** Kalau mau mulai dari data bersih:
+1. **Data produk dan harga.** Seeder sudah berisi data asli dari daftar harga Central
+   (dikonfirmasi pemilik 14 Desember 2026). Untuk mulai dari data bersih:
    ```
    php artisan migrate:fresh --seed
    ```
-   Lalu login sebagai admin tiap cabang dan isi produk, bahan, serta harga wilayahnya
-   (Central/Sibangkaja = Desa, Peguyangan = Kota). Atau kirim daftar produk & harga ke Claude
-   supaya dimasukkan ke seeder.
-2. **Isi nomor WhatsApp asli tiap cabang** di menu *Cabang & Kontak* (login pakai akun cabang
-   masing-masing). Tombol "Pesan melalui WhatsApp" mengarah ke nomor ini.
+   Harga wilayah Desa dan Kota sudah lengkap sesuai konfirmasi mitra.
+2. **Periksa data cabang** di menu *Cabang & Kontak*: alamat, nomor WhatsApp, dan jam operasional ketiga
+   cabang sudah terisi data asli. Tempel tautan lengkap Google Maps Central dan Sibangkaja
+   (login akun cabang masing-masing) agar titik peta tepat.
 3. **Ganti kata sandi** ketiga akun lewat menu *Ubah Kata Sandi*.
-4. **Upload foto produk** (JPG/PNG, maks. 2 MB) lewat menu *Produk → Ubah*.
-5. Coba sendiri satu kali: hitung estimasi di setiap cabang dan tekan tombol WhatsApp.
+4. **Upload foto produk** (JPG/PNG, maks. 2 MB, otomatis diperkecil) lewat menu *Produk → Ubah*.
+5. Jalankan `php artisan test` dan pastikan semua lulus.
+6. Coba sendiri satu kali: hitung estimasi di setiap cabang dan tekan tombol WhatsApp.
+   Contoh cek cepat: spanduk Flexy Banner 2,3 m × 0,8 m harus dihitung 2,5 m × 1 m = Rp62.500;
+   cutting stiker Oracal 5 cm × 3 cm harus ditolak (di bawah Rp5.000 per buah);
+   neon box Backlite 120 cm × 70 cm harus Rp2.850.000.
 
 Akun admin (kata sandi awal `matsu12345`):
 
@@ -32,11 +36,13 @@ Akun admin (kata sandi awal `matsu12345`):
 Syarat paket: PHP 8.3+, MySQL/MariaDB, bisa atur *document root* atau punya Terminal/SSH, SSL gratis.
 
 1. Buat database + user MySQL di panel hosting.
-2. Zip folder `code` (termasuk `vendor`), upload, ekstrak di luar `public_html`, misal `~/matsu`.
+2. Upload isi folder proyek (tanpa `.env` dan tanpa `node_modules`), ekstrak di luar `public_html`,
+   misal `~/matsu`, lalu jalankan `composer install --no-dev --optimize-autoloader` di Terminal hosting.
+   (Tanpa Terminal: jalankan perintah itu di laptop dulu, lalu upload beserta folder `vendor`.)
 3. Arahkan domain/subdomain ke folder `~/matsu/public`.
    Kalau tidak bisa, salin isi `public/` ke `public_html/`, lalu di `public_html/index.php` ubah
    `__DIR__.'/../` menjadi `__DIR__.'/../matsu/` (dua baris: `vendor/autoload.php` dan `bootstrap/app.php`).
-4. Ubah `.env` di server:
+4. Buat `.env` baru di server dari `.env.example`, jalankan `php artisan key:generate`, lalu isi:
    ```
    APP_ENV=production
    APP_DEBUG=false
@@ -67,7 +73,7 @@ Catatan: laptop harus menyala selama UAT dan dibawa ke tiap cabang.
 | P-01 | Beranda → kolom cari / kategori di Katalog |
 | P-02 | Klik produk → halaman detail |
 | P-03 | Pilih **Cabang** di formulir estimasi → harga satuan & harga bahan ikut berubah |
-| P-04 | Pilih bahan, isi ukuran & jumlah → **Hitung Estimasi** |
+| P-04 | Pilih bahan, isi ukuran & jumlah → **Hitung Estimasi** (ukuran spanduk dan neon box dibulatkan ke 0,5 m) |
 | P-05 | **Pesan melalui WhatsApp** → WA admin cabang yang dipilih terbuka |
 | A-01 | `/admin` → login akun cabang → dasbor menampilkan nama cabang |
 | A-02 | Menu **Kategori** → tambah, ubah, hapus |

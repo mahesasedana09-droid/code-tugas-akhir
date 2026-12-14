@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Outlet;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -53,5 +55,12 @@ class HalamanErrorTest extends TestCase
         $this->get('/katalog')->assertOk();
         $this->get('/cabang')->assertOk()->assertSee('Matsu Printing Peguyangan');
         $this->assertSame(3, User::whereNotNull('outlet_id')->count());
+
+        // Contoh mitra: Stiker Ritrama 10 cm × 5 cm = 50 × Rp190 = Rp9.500 masih bisa dibuat,
+        // sedangkan 5 cm × 5 cm = Rp4.750 di bawah harga minimal Rp5.000.
+        $ritrama = Product::where('slug', 'stiker-ritrama')->firstOrFail();
+        $isian = ['cabang' => Outlet::value('id'), 'bahan' => $ritrama->materials()->value('id'), 'jumlah' => 1];
+        $this->get(route('estimate', [$ritrama, 'panjang' => 10, 'lebar' => 5] + $isian))->assertOk()->assertSee('Rp9.500');
+        $this->get(route('estimate', [$ritrama, 'panjang' => 5, 'lebar' => 5] + $isian))->assertSessionHasErrors('panjang');
     }
 }

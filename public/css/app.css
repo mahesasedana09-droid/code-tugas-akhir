@@ -18,8 +18,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Logo */
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--navy)}
-.lg{width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative;flex:none}
-.lg:after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--or);border:2px solid #fff}
+/* Tanda logo Matsu Print; huruf "M" di dalamnya hanya cadangan bila gambar tidak termuat. */
+.lg{width:36px;height:36px;border-radius:8px;background:#fff url(../img/logo-mark.png) center/contain no-repeat;color:transparent;font-size:0;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 
 /* Tombol */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:600;font-size:14px;padding:11px 16px;border:none;cursor:pointer;transition:filter .15s,background .15s;white-space:nowrap;text-align:center}
@@ -90,7 +90,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .bn a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}
 .bn a.on{color:var(--navy);font-weight:700}
 .footer{background:var(--navy);color:#C7D3EA;font-size:13.5px;padding:28px 0 96px;margin-top:32px}
-.footer .logo{color:#fff}.footer .lg{background:#fff;color:var(--navy)}.footer .lg:after{border-color:var(--navy)}
+.footer .logo{color:#fff}
 .footer-grid{display:grid;gap:22px}
 .footer h4{color:#fff;font-size:14px;margin-bottom:8px}
 .footer a:hover{color:#fff}
@@ -167,7 +167,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 
 .map{position:relative;height:240px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#E8EDE4;border:1px solid var(--bd);scroll-margin-top:76px}
 .map iframe{width:100%;height:100%;border:0;display:block}
-.map-label{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.map-label{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:5px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
 .outlet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .outlet .map-btn{flex:none}
 .outlet.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
@@ -220,7 +220,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .side{width:230px;background:var(--navy);color:#C7D3EA;padding:20px 14px;display:flex;flex-direction:column;flex:none;position:fixed;top:0;bottom:0;left:0;z-index:50;overflow-y:auto;transform:translateX(-100%);transition:transform .2s}
 .side.open{transform:none}
 .side .logo{color:#fff;margin-bottom:22px;padding-left:6px}
-.side .lg{background:#fff;color:var(--navy)}.side .lg:after{border-color:var(--navy)}
+
 .msec{font-size:11px;letter-spacing:.08em;color:#8FA3C6;margin:14px 12px 6px;font-weight:700}
 .mi{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:3px;width:100%;background:none;border:none;color:inherit;cursor:pointer;text-align:left}
 .mi:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -312,8 +312,7 @@ tr:last-child td{border-bottom:none}
 .login{min-height:100vh;display:flex;background:#fff}
 .login-art{display:none;flex:1.1;background:linear-gradient(140deg,#1F3A68,#2B4F8A);color:#fff;padding:44px;flex-direction:column;justify-content:space-between}
 .login-art .logo{color:#fff;font-size:20px}
-.login-art .lg{background:#fff;color:var(--navy);width:40px;height:40px;font-size:20px}
-.login-art .lg:after{border-color:var(--navy)}
+.login-art .lg{width:44px;height:44px}
 .login-art h2{font-size:30px;font-weight:800;line-height:1.2;max-width:420px}
 .login-art p{font-size:16px;color:#D6E0F2;margin-top:12px;max-width:460px}
 .login-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}

@@ -48,6 +48,20 @@
             <div class="hint">Satuan harga menentukan rumus estimasi: per m² dan per cm² memakai panjang × lebar × jumlah, sedangkan per kotak memakai jumlah kotak.</div>
 
             <div class="field">
+                <label class="lbl" for="size_rounding">Pembulatan ukuran</label>
+                <input type="text" inputmode="decimal" name="size_rounding" id="size_rounding" value="{{ old('size_rounding', $product->size_rounding !== null ? angka($product->size_rounding) : '') }}" class="inp @error('size_rounding') err @enderror" placeholder="Kosongkan bila ukuran tidak dibulatkan" style="max-width:320px">
+                @error('size_rounding')<div class="emsg"><x-icon name="alert" :size="13" /> {{ $message }}</div>@enderror
+                <div class="hint">Panjang dan lebar dibulatkan ke atas ke kelipatan angka ini sebelum dihitung. Isi dalam satuan ukuran produk: meter untuk per m², sentimeter untuk per cm². Contoh spanduk <b>0,5</b>: ukuran 2,3 m × 0,8 m dihitung 2,5 m × 1 m. Contoh neon box (per cm²) <b>50</b>: 120 cm × 70 cm dihitung 150 cm × 100 cm.</div>
+            </div>
+
+            <div class="field">
+                <label class="lbl" for="min_unit_price">Harga minimum per buah (Rp)</label>
+                <input type="text" inputmode="numeric" name="min_unit_price" id="min_unit_price" value="{{ old('min_unit_price', $product->min_unit_price !== null ? angka($product->min_unit_price) : '') }}" class="inp @error('min_unit_price') err @enderror" placeholder="Kosongkan bila tidak ada batas" style="max-width:320px">
+                @error('min_unit_price')<div class="emsg"><x-icon name="alert" :size="13" /> {{ $message }}</div>@enderror
+                <div class="hint">Bila harga satu buah (luas × harga bahan) di bawah angka ini, ukurannya terlalu kecil untuk dikerjakan dan pelanggan diminta memperbesar ukuran. Contoh cutting stiker <b>5.000</b>: stiker 5 cm × 3 cm seharga Rp975 tidak dapat dibuat.</div>
+            </div>
+
+            <div class="field">
                 <label class="lbl" for="description">Deskripsi</label>
                 <textarea name="description" id="description" class="inp" rows="3">{{ old('description', $product->description) }}</textarea>
             </div>
