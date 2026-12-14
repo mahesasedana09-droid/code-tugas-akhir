@@ -7,13 +7,15 @@ Situs web katalog produk dengan fitur estimasi harga untuk Matsu Printing
 ## Fitur
 
 **Pelanggan (tanpa akun)**
-- Beranda: banner, kategori produk beserta satuan harga, produk unggulan
+- Beranda: banner, kategori produk beserta satuan harga, produk unggulan, profil singkat Matsu Printing
 - Katalog: pencarian nama produk, filter kategori, pesan "produk tidak ditemukan"
 - Detail produk + formulir estimasi (kolom menyesuaikan satuan harga)
 - Rincian estimasi: ukuran, luas, harga bahan, jumlah, langkah hitung, total
 - Validasi masukan (kosong, nol, negatif, bukan angka) di bawah kolom yang salah
 - Tombol **Pesan melalui WhatsApp** dengan pesan otomatis berisi rincian estimasi
-- Halaman outlet: alamat, jam operasional, tombol WhatsApp dan petunjuk arah
+- Halaman cabang: peta lokasi Google Maps (bisa berpindah antarcabang), alamat, jam operasional,
+  tombol WhatsApp dan petunjuk arah
+- Halaman kesalahan berbahasa Indonesia (404, 403, 419, 429, 500, 503)
 
 **Admin** (`/admin`)
 - Login/logout, dasbor ringkasan
@@ -72,6 +74,39 @@ Pengaturan database ada di file `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWO
 Kalau password MySQL root di Laragon tidak kosong, isi `DB_PASSWORD`.
 
 Untuk mengulang data dari awal: `php artisan migrate:fresh --seed`.
+
+## Pengujian otomatis (Black Box)
+
+Folder `tests/` berisi pengujian Black Box otomatis untuk seluruh fitur pada Tabel 2.2
+dan skenario UAT P-01 s.d. P-05 serta A-01 s.d. A-05, ditambah **40 kasus ketepatan estimasi**
+(Indikator 2, Tabel 2.6: 4 produk × 2 wilayah harga × 5 kasus, selisih harus Rp0).
+
+```
+composer install          # sekali saja, memasang PHPUnit
+php artisan test          # jalankan semua tes
+php artisan test --testdox  # daftar skenario dalam kalimat, cocok untuk lampiran laporan
+php artisan test --filter KetepatanEstimasiTest   # hanya 40 kasus ketepatan estimasi
+```
+
+| File | Isi |
+|---|---|
+| `tests/Feature/Pelanggan/KatalogTest.php` | Beranda, katalog, pencarian, detail produk (P-01, P-02) |
+| `tests/Feature/Pelanggan/EstimasiHargaTest.php` | Pilihan cabang, rincian estimasi, validasi masukan, pesan WhatsApp (P-03 s.d. P-05) |
+| `tests/Feature/Pelanggan/CabangTest.php` | Halaman cabang dan peta lokasi |
+| `tests/Feature/Admin/*` | Login, kategori, produk, bahan & harga, cabang & kontak, kata sandi (A-01 s.d. A-05) |
+| `tests/Feature/KetepatanEstimasiTest.php` | 40 kasus: hasil sistem dibandingkan dengan perhitungan manual |
+| `tests/Unit/*` | Rumus estimasi (Persamaan 2.1–2.3) dan titik peta cabang |
+
+Tes memakai data uji sendiri (`tests/Concerns/DataUji.php`) dan basis data SQLite di memori,
+sehingga data di MySQL tidak tersentuh. Saat harga asli sudah diterima, ganti harga di
+`DataUji::HARGA` dan kolom hasil hitung manual di `KetepatanEstimasiTest.php`.
+Tes juga berjalan otomatis di GitHub Actions setiap kali kode di-*push* ke `main`.
+
+## Peta cabang
+
+Peta di halaman Cabang dibuat otomatis dari **alamat** cabang. Agar titiknya tepat, admin cabang
+bisa menempelkan tautan lengkap Google Maps di menu *Cabang & Kontak* (tautan yang berisi
+koordinat, misalnya `.../@-8.54,115.21,17z`); koordinat dari tautan itu yang dipakai untuk peta.
 
 ## Data contoh
 

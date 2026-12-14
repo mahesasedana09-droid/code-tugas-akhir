@@ -66,6 +66,30 @@
             @endforeach
         </div>
 
+    </div>
+</section>
+
+{{-- Profil singkat (Tabel 2.2 no. 1), isi dari subbab 2.2.1 proposal. --}}
+<section class="section" id="tentang">
+    <div class="container">
+        <div class="about card">
+            <div class="about-text">
+                <div class="h2">Tentang Matsu Printing</div>
+                <p>Matsu Printing adalah usaha jasa periklanan dan percetakan yang beroperasi sejak 2021 dengan kantor pusat (Central) di Desa Sibangkaja, Abiansemal, Badung. Kini Matsu Printing melayani masyarakat umum, pelaku usaha dan UMKM, sekolah, serta instansi dan desa melalui {{ $outletCount }} cabang di Badung dan Denpasar.</p>
+                <div class="about-stats">
+                    <div><b>2021</b><span>Mulai beroperasi</span></div>
+                    <div><b>{{ $outletCount }}</b><span>Cabang</span></div>
+                    <div><b>{{ $categories->count() }}</b><span>Kategori produk</span></div>
+                </div>
+            </div>
+            <ul class="about-list">
+                <li><span class="ci"><x-icon name="edit" :size="18" /></span><div><b>Desain grafis</b><span>Desain sesuai permintaan pelanggan sebelum dicetak</span></div></li>
+                <li><span class="ci"><x-icon name="layers" :size="18" /></span><div><b>Cetak advertising &amp; percetakan</b><span>Spanduk, stiker, reklame, dan kartu nama</span></div></li>
+                <li><span class="ci"><x-icon name="nav" :size="18" /></span><div><b>Pemasangan</b><span>Pemasangan reklame, spanduk, dan papan nama</span></div></li>
+                <li><span class="ci"><x-icon name="pin" :size="18" /></span><div><b>Pesan dengan mudah</b><span>Melalui WhatsApp admin cabang atau datang langsung ke toko</span></div></li>
+            </ul>
+        </div>
+
         <div class="wa-band">
             <div>
                 <div class="pn" style="font-size:16px">Butuh ukuran atau produk lain?</div>

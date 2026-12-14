@@ -14,7 +14,7 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
 </head>
 <body>
 <div class="site">
@@ -75,6 +75,6 @@
         <a href="{{ $waAdmin }}" target="_blank" rel="noopener"><x-icon name="phone" />Kontak</a>
     </nav>
 </div>
-<script src="{{ asset('js/app.js') }}?v=3"></script>
+<script src="{{ asset('js/app.js') }}?v=4"></script>
 </body>
 </html>

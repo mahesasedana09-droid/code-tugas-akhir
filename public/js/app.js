@@ -69,6 +69,26 @@
     /* ---------- Sidebar admin pada layar kecil ---------- */
     var side = document.querySelector('.side');
     var backdrop = document.querySelector('.side-backdrop');
+    // Peta halaman Cabang: menampilkan lokasi cabang yang dipilih pelanggan.
+    var mapFrame = document.querySelector('[data-map-frame]');
+    if (mapFrame) {
+        $$('[data-map-show]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var name = btn.getAttribute('data-map-name');
+                mapFrame.src = btn.getAttribute('data-map-show');
+                mapFrame.title = 'Peta lokasi ' + name;
+                var label = document.querySelector('[data-map-label]');
+                if (label) label.textContent = name;
+                $$('[data-map-show]').forEach(function (b) {
+                    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                    var card = b.closest('.outlet');
+                    if (card) card.classList.toggle('on', b === btn);
+                });
+                if (window.innerWidth < 900) mapFrame.parentNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    }
+
     $$('[data-side-toggle]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             side.classList.toggle('open');

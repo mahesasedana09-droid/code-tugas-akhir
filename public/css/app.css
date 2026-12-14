@@ -122,6 +122,18 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .pp b{color:var(--or)}
 .wa-band{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:22px}
 
+.about{padding:18px;display:grid;gap:18px}
+.about-text p{font-size:14px;color:#4B5563;margin-top:8px;line-height:1.6}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.about-stats div{background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.about-stats b{display:block;font-size:19px;font-weight:800;color:var(--navy);line-height:1.2}
+.about-stats span{font-size:11.5px;color:var(--mu)}
+.about-list{list-style:none;display:grid;gap:12px}
+.about-list li{display:flex;gap:11px;align-items:flex-start}
+.about-list .ci{width:36px;height:36px;border-radius:10px;background:#FFF1E2;color:var(--or-dark);display:flex;align-items:center;justify-content:center;flex:none}
+.about-list b{display:block;font-size:14px;line-height:1.3}
+.about-list span{font-size:12.5px;color:var(--mu)}
+
 .page-head{padding:18px 0 4px}
 .search{margin-top:12px}
 .chips{display:flex;gap:7px;margin:12px 0 14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
@@ -153,8 +165,13 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .wa-preview{background:#ECE5DD;border-radius:12px;padding:12px;margin-top:14px}
 .wa-preview .bubble{margin-left:auto;max-width:92%;background:#DCF8C6;border-radius:10px 2px 10px 10px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
 
-.map{height:140px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#E8EDE4}
-.map svg{width:100%;height:100%}
+.map{position:relative;height:240px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#E8EDE4;border:1px solid var(--bd);scroll-margin-top:76px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-label{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.outlet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.outlet .map-btn{flex:none}
+.outlet.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.outlet.on .map-btn{background:var(--navy);color:#fff}
 .outlets{display:grid;gap:12px}
 .outlet{padding:14px}
 .outlet .meta{font-size:13px;color:var(--mu);margin-top:4px;display:flex;gap:6px;align-items:flex-start}
@@ -184,6 +201,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .h2{font-size:22px}
   .cat-icons{display:none}
   .cat-cards{display:grid}
+  .about{grid-template-columns:1.25fr 1fr;padding:26px;gap:32px;align-items:center}
   .cat-cards .pimg{height:96px}
   .pgrid{grid-template-columns:repeat(4,1fr);gap:18px}
   .pgrid .pimg{height:130px}
@@ -194,7 +212,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .detail-wrap{padding:0 16px}
   .est-wrap{max-width:640px;margin:0 auto;padding-top:24px}
   .outlets{grid-template-columns:repeat(3,1fr)}
-  .map{height:220px}
+  .map{height:360px}
 }
 
 /* ============ HALAMAN ADMIN ============ */
@@ -307,3 +325,13 @@ tr:last-child td{border-bottom:none}
 }
 .only-desktop{display:none!important}
 @media (min-width:900px){.only-mobile{display:none!important}.only-desktop{display:flex!important}}
+
+/* Halaman kesalahan (404, 403, 419, 429, 500, 503) */
+.err-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.err-box{width:100%;max-width:460px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:28px 24px;text-align:center}
+.err-box .logo{justify-content:center}
+.err-code{font-size:56px;font-weight:800;line-height:1;color:var(--or);margin-top:22px;letter-spacing:-1px}
+.err-box h1{font-size:21px;font-weight:800;color:var(--navy);margin-top:10px;line-height:1.3}
+.err-box p{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.6}
+.err-acts{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+@media (min-width:480px){.err-acts{flex-direction:row;justify-content:center}}
