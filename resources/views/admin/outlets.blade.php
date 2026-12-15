@@ -60,6 +60,10 @@
                 <label class="lbl" for="o-maps">Tautan Google Maps</label>
                 <input type="url" name="maps_url" id="o-maps" value="{{ old('maps_url', $o->maps_url) }}" class="inp @error('maps_url') err @enderror" placeholder="https://maps.app.goo.gl/...">
                 @error('maps_url')<div class="emsg"><x-icon name="alert" :size="13" /> {{ $message }}</div>@enderror
+                <div class="hint">Dipakai untuk tombol "Petunjuk Arah" dan titik pada peta halaman Cabang. Agar titik peta tepat, salin tautan lengkap dari peramban (berisi koordinat, misalnya <code>@-8.54,115.21</code>). Tautan pendek <code>maps.app.goo.gl</code> tetap bisa dipakai, tetapi peta akan mencari lokasi dari alamat.</div>
+                @if ($o->mapCoordinates())
+                    <div class="hint" style="color:var(--grn)">Titik peta saat ini: {{ implode(', ', $o->mapCoordinates()) }}</div>
+                @endif
             </div>
             <div class="field">
                 <label class="lbl" for="o-hours">Jam operasional</label>

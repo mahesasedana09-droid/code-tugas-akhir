@@ -16,6 +16,9 @@ use App\Models\Product;
  *   E = k × Hk               (2.3)
  *
  * Hb dan Hk adalah harga satuan bahan pada wilayah harga cabang yang dipilih.
+ *
+ * Ketentuan tambahan: bila produk memiliki pembulatan ukuran, p dan l dibulatkan
+ * ke atas ke kelipatan tersebut sebelum dihitung (contoh 2,3 m × 0,8 m → 2,5 m × 1 m).
  */
 class PriceEstimator
 {
@@ -32,7 +35,7 @@ class PriceEstimator
             return round($quantity * $price);
         }
 
-        return round($this->area($length, $width) * $price * $quantity);
+        return round($this->area($product->roundSize($length), $product->roundSize($width)) * $price * $quantity);
     }
 
     /**
@@ -56,12 +59,19 @@ class PriceEstimator
 
         $length = (float) $input['panjang'];
         $width = (float) $input['lebar'];
-        $area = $this->area($length, $width);
+
+        // Ukuran yang dihitung setelah pembulatan ukuran produk (bila ada).
+        $calcLength = $product->roundSize($length);
+        $calcWidth = $product->roundSize($width);
+        $area = $this->area($calcLength, $calcWidth);
 
         return [
             'area_based' => true,
             'length' => $length,
             'width' => $width,
+            'calc_length' => $calcLength,
+            'calc_width' => $calcWidth,
+            'rounded' => $calcLength !== $length || $calcWidth !== $width,
             'area' => $area,
             'price' => $price,
             'quantity' => $qty,
@@ -80,8 +90,14 @@ class PriceEstimator
 
         if ($result['area_based']) {
             $u = $product->lengthUnit();
-            $lines[] = 'Ukuran: '.angka($result['length']).' '.$u.' × '.angka($result['width']).' '.$u
-                .' ('.angka($result['area']).' '.$product->unitLabel().')';
+            if ($result['rounded'] ?? false) {
+                $lines[] = 'Ukuran: '.angka($result['length']).' '.$u.' × '.angka($result['width']).' '.$u;
+                $lines[] = 'Ukuran dihitung: '.angka($result['calc_length']).' '.$u.' × '.angka($result['calc_width']).' '.$u
+                    .' ('.angka($result['area']).' '.$product->unitLabel().')';
+            } else {
+                $lines[] = 'Ukuran: '.angka($result['length']).' '.$u.' × '.angka($result['width']).' '.$u
+                    .' ('.angka($result['area']).' '.$product->unitLabel().')';
+            }
             $lines[] = 'Jumlah: '.angka($result['quantity']).' '.$this->quantityUnit($product);
         } else {
             $lines[] = 'Jumlah: '.angka($result['quantity']).' kotak';

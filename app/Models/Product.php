@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'slug', 'price_unit', 'description', 'specification', 'image', 'is_visible', 'is_featured'])]
+#[Fillable(['category_id', 'name', 'slug', 'price_unit', 'size_rounding', 'min_unit_price', 'description', 'specification', 'image', 'is_visible', 'is_featured'])]
 class Product extends Model
 {
     public const UNITS = [
@@ -58,6 +58,38 @@ class Product extends Model
             'cm2' => 'cm²',
             default => 'kotak',
         };
+    }
+
+    /** Kelipatan pembulatan ukuran, null bila produk tidak memakai pembulatan. */
+    public function sizeRounding(): ?float
+    {
+        $step = (float) $this->size_rounding;
+
+        return $this->isAreaBased() && $step > 0 ? $step : null;
+    }
+
+    /**
+     * Ukuran yang dipakai dalam perhitungan: dibulatkan ke atas ke kelipatan
+     * pembulatan produk, misalnya 2,3 m menjadi 2,5 m pada kelipatan 0,5 m.
+     */
+    public function roundSize(float $value): float
+    {
+        $step = $this->sizeRounding();
+
+        if ($step === null) {
+            return $value;
+        }
+
+        // round() mencegah galat pecahan biner, misalnya 1,5 / 0,5 = 3,0000000001.
+        return round(ceil(round($value / $step, 6)) * $step, 2);
+    }
+
+    /** Harga minimum per buah, null bila produk tidak memiliki batas ukuran terkecil. */
+    public function minUnitPrice(): ?float
+    {
+        $min = (float) $this->min_unit_price;
+
+        return $this->isAreaBased() && $min > 0 ? $min : null;
     }
 
     /** Satuan ukuran panjang dan lebar pada formulir estimasi. */

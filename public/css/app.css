@@ -18,8 +18,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Logo */
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--navy)}
-.lg{width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative;flex:none}
-.lg:after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--or);border:2px solid #fff}
+/* Tanda logo Matsu Print; huruf "M" di dalamnya hanya cadangan bila gambar tidak termuat. */
+.lg{width:36px;height:36px;border-radius:8px;background:#fff url(../img/logo-mark.png) center/contain no-repeat;color:transparent;font-size:0;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 
 /* Tombol */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:600;font-size:14px;padding:11px 16px;border:none;cursor:pointer;transition:filter .15s,background .15s;white-space:nowrap;text-align:center}
@@ -90,7 +90,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .bn a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}
 .bn a.on{color:var(--navy);font-weight:700}
 .footer{background:var(--navy);color:#C7D3EA;font-size:13.5px;padding:28px 0 96px;margin-top:32px}
-.footer .logo{color:#fff}.footer .lg{background:#fff;color:var(--navy)}.footer .lg:after{border-color:var(--navy)}
+.footer .logo{color:#fff}
 .footer-grid{display:grid;gap:22px}
 .footer h4{color:#fff;font-size:14px;margin-bottom:8px}
 .footer a:hover{color:#fff}
@@ -121,6 +121,18 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .pp{font-size:12px;color:var(--mu);margin-top:2px}
 .pp b{color:var(--or)}
 .wa-band{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+
+.about{padding:18px;display:grid;gap:18px}
+.about-text p{font-size:14px;color:#4B5563;margin-top:8px;line-height:1.6}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.about-stats div{background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.about-stats b{display:block;font-size:19px;font-weight:800;color:var(--navy);line-height:1.2}
+.about-stats span{font-size:11.5px;color:var(--mu)}
+.about-list{list-style:none;display:grid;gap:12px}
+.about-list li{display:flex;gap:11px;align-items:flex-start}
+.about-list .ci{width:36px;height:36px;border-radius:10px;background:#FFF1E2;color:var(--or-dark);display:flex;align-items:center;justify-content:center;flex:none}
+.about-list b{display:block;font-size:14px;line-height:1.3}
+.about-list span{font-size:12.5px;color:var(--mu)}
 
 .page-head{padding:18px 0 4px}
 .search{margin-top:12px}
@@ -153,8 +165,13 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .wa-preview{background:#ECE5DD;border-radius:12px;padding:12px;margin-top:14px}
 .wa-preview .bubble{margin-left:auto;max-width:92%;background:#DCF8C6;border-radius:10px 2px 10px 10px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
 
-.map{height:140px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#E8EDE4}
-.map svg{width:100%;height:100%}
+.map{position:relative;height:240px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#E8EDE4;border:1px solid var(--bd);scroll-margin-top:76px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-label{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:5px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.outlet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.outlet .map-btn{flex:none}
+.outlet.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.outlet.on .map-btn{background:var(--navy);color:#fff}
 .outlets{display:grid;gap:12px}
 .outlet{padding:14px}
 .outlet .meta{font-size:13px;color:var(--mu);margin-top:4px;display:flex;gap:6px;align-items:flex-start}
@@ -184,6 +201,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .h2{font-size:22px}
   .cat-icons{display:none}
   .cat-cards{display:grid}
+  .about{grid-template-columns:1.25fr 1fr;padding:26px;gap:32px;align-items:center}
   .cat-cards .pimg{height:96px}
   .pgrid{grid-template-columns:repeat(4,1fr);gap:18px}
   .pgrid .pimg{height:130px}
@@ -194,7 +212,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .detail-wrap{padding:0 16px}
   .est-wrap{max-width:640px;margin:0 auto;padding-top:24px}
   .outlets{grid-template-columns:repeat(3,1fr)}
-  .map{height:220px}
+  .map{height:360px}
 }
 
 /* ============ HALAMAN ADMIN ============ */
@@ -202,7 +220,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .side{width:230px;background:var(--navy);color:#C7D3EA;padding:20px 14px;display:flex;flex-direction:column;flex:none;position:fixed;top:0;bottom:0;left:0;z-index:50;overflow-y:auto;transform:translateX(-100%);transition:transform .2s}
 .side.open{transform:none}
 .side .logo{color:#fff;margin-bottom:22px;padding-left:6px}
-.side .lg{background:#fff;color:var(--navy)}.side .lg:after{border-color:var(--navy)}
+
 .msec{font-size:11px;letter-spacing:.08em;color:#8FA3C6;margin:14px 12px 6px;font-weight:700}
 .mi{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:3px;width:100%;background:none;border:none;color:inherit;cursor:pointer;text-align:left}
 .mi:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -294,8 +312,7 @@ tr:last-child td{border-bottom:none}
 .login{min-height:100vh;display:flex;background:#fff}
 .login-art{display:none;flex:1.1;background:linear-gradient(140deg,#1F3A68,#2B4F8A);color:#fff;padding:44px;flex-direction:column;justify-content:space-between}
 .login-art .logo{color:#fff;font-size:20px}
-.login-art .lg{background:#fff;color:var(--navy);width:40px;height:40px;font-size:20px}
-.login-art .lg:after{border-color:var(--navy)}
+.login-art .lg{width:44px;height:44px}
 .login-art h2{font-size:30px;font-weight:800;line-height:1.2;max-width:420px}
 .login-art p{font-size:16px;color:#D6E0F2;margin-top:12px;max-width:460px}
 .login-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
@@ -307,3 +324,13 @@ tr:last-child td{border-bottom:none}
 }
 .only-desktop{display:none!important}
 @media (min-width:900px){.only-mobile{display:none!important}.only-desktop{display:flex!important}}
+
+/* Halaman kesalahan (404, 403, 419, 429, 500, 503) */
+.err-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.err-box{width:100%;max-width:460px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:28px 24px;text-align:center}
+.err-box .logo{justify-content:center}
+.err-code{font-size:56px;font-weight:800;line-height:1;color:var(--or);margin-top:22px;letter-spacing:-1px}
+.err-box h1{font-size:21px;font-weight:800;color:var(--navy);margin-top:10px;line-height:1.3}
+.err-box p{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.6}
+.err-acts{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+@media (min-width:480px){.err-acts{flex-direction:row;justify-content:center}}

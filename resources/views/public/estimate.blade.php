@@ -22,6 +22,9 @@
             <div class="row"><span>Cabang</span><span>{{ $outlet->name }}</span></div>
             @if ($result['area_based'])
                 <div class="row"><span>Ukuran</span><span>{{ angka($result['length']) }} {{ $u }} × {{ angka($result['width']) }} {{ $u }}</span></div>
+                @if ($result['rounded'])
+                    <div class="row"><span>Ukuran dihitung</span><span>{{ angka($result['calc_length']) }} {{ $u }} × {{ angka($result['calc_width']) }} {{ $u }}</span></div>
+                @endif
                 <div class="row"><span>Luas (L = p × l)</span><span>{{ angka($result['area']) }} {{ $product->unitLabel() }}</span></div>
                 <div class="row"><span>Harga bahan</span><span>{{ rupiah($result['price']) }}/{{ $product->unitLabel() }}</span></div>
                 <div class="row"><span>Jumlah</span><span>{{ angka($result['quantity']) }} {{ $quantityUnit }}</span></div>
@@ -38,6 +41,9 @@
             </div>
         </div>
 
+        @if ($result['area_based'] && $result['rounded'])
+            <div class="note">Ukuran dibulatkan ke atas ke kelipatan {{ angka($product->sizeRounding()) }} {{ $u }} sesuai ketentuan cetak {{ $product->name }}.</div>
+        @endif
         <div class="note">Harga ini merupakan estimasi. Harga akhir, ukuran minimum, dan biaya <i>finishing</i> dikonfirmasi oleh admin {{ $outlet->name }}.</div>
 
         <a href="{{ $outlet->whatsappUrl($message) }}" target="_blank" rel="noopener" class="btn bw btn-block" style="margin-top:16px"><x-wa-icon /> Pesan melalui WhatsApp</a>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Outlet;
 use App\Models\Product;
 use Illuminate\View\View;
 
@@ -24,6 +25,8 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
-        return view('public.home', compact('categories', 'featured'));
+        $outletCount = Outlet::count();
+
+        return view('public.home', compact('categories', 'featured', 'outletCount'));
     }
 }

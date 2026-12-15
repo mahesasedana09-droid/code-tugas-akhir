@@ -1,5 +1,7 @@
 @extends('layouts.public', ['active' => 'outlets', 'title' => 'Cabang & Kontak'])
 
+@php $first = $outlets->first(); @endphp
+
 @section('content')
 <div class="container">
     <div class="page-head" style="margin-bottom:12px">
@@ -7,14 +9,23 @@
         <div class="sub">Kunjungi cabang terdekat atau hubungi admin cabang</div>
     </div>
 
-    <div class="map" aria-hidden="true">
-        <svg viewBox="0 0 340 120" preserveAspectRatio="xMidYMid slice"><path d="M0 70 C80 60 120 95 200 80 S300 40 340 50" stroke="#fff" stroke-width="10" fill="none"/><path d="M120 0 L150 120" stroke="#fff" stroke-width="8"/><path d="M250 0 L230 120" stroke="#fff" stroke-width="6"/><rect x="20" y="10" width="60" height="40" rx="4" fill="#D5E3CC"/><rect x="270" y="80" width="55" height="30" rx="4" fill="#D5E3CC"/>@foreach ([[90, 52], [205, 70], [290, 40]] as [$x, $y])<g transform="translate({{ $x }} {{ $y }})"><path d="M0 0c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19C12 5 7 0 0 0z" fill="#F28C28" transform="translate(0 -28)"/><circle cy="-17" r="4" fill="#fff"/></g>@endforeach</svg>
-    </div>
+    @if ($first)
+        {{-- Peta lokasi (Tabel 2.2 no. 7): menampilkan cabang yang dipilih pada daftar di bawahnya. --}}
+        <div class="map">
+            <iframe src="{{ $first->mapEmbedUrl() }}" title="Peta lokasi {{ $first->name }}" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-map-frame></iframe>
+            <div class="map-label"><x-icon name="pin" :size="14" /> <span data-map-label>{{ $first->name }}</span></div>
+        </div>
+    @endif
 
     <div class="outlets">
         @forelse ($outlets as $outlet)
-            <div class="card outlet">
-                <div class="pn" style="font-size:15px">{{ $outlet->name }}</div>
+            <div class="card outlet {{ $loop->first ? 'on' : '' }}">
+                <div class="outlet-head">
+                    <div class="pn" style="font-size:15px">{{ $outlet->name }}</div>
+                    <button type="button" class="btn btn-sm bl map-btn" data-map-show="{{ $outlet->mapEmbedUrl() }}" data-map-name="{{ $outlet->name }}"
+                        aria-pressed="{{ $loop->first ? 'true' : 'false' }}"><x-icon name="pin" :size="14" /> Lihat peta</button>
+                </div>
                 <div class="meta"><x-icon name="pin" :size="14" />{{ $outlet->address }}</div>
                 @if ($outlet->opening_hours)
                     <div class="meta"><x-icon name="clock" :size="14" />{{ $outlet->opening_hours }}</div>

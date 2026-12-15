@@ -86,6 +86,23 @@ class CatalogController extends Controller
             }
         });
 
+        // Ukuran terlalu kecil: harga per buah di bawah harga minimum produk (ketentuan ukuran minimum).
+        $validator->after(function ($validator) use ($request, $product, $outlet, $estimator) {
+            $minimum = $product->minUnitPrice();
+            if ($minimum === null || ! $outlet || $validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $price = $product->activeMaterials()->find($request->input('bahan'))?->priceFor($outlet);
+            $unitPrice = $price === null ? null
+                : $estimator->calculate($product, $price, 1, (float) $request->input('panjang'), (float) $request->input('lebar'));
+
+            if ($unitPrice !== null && $unitPrice < $minimum) {
+                $validator->errors()->add('panjang', 'Ukuran terlalu kecil untuk dikerjakan. Harga per buah minimal '
+                    .rupiah($minimum).', ukuran ini baru '.rupiah($unitPrice).'. Perbesar ukurannya.');
+            }
+        });
+
         // Masukan tidak valid: kembali ke formulir dengan pesan kesalahan di bawah kolom.
         if ($validator->fails()) {
             return redirect()->route('product', $product)->withErrors($validator)->withInput();

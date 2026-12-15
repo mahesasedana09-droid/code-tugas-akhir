@@ -12,58 +12,98 @@ class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
+        /*
+         * Data asli Matsu Printing dari daftar harga Central (wilayah Desa), dikonfirmasi pemilik
+         * pada 14 Desember 2026. Harga wilayah Kota (Matsu Printing Peguyangan) berbeda hanya pada
+         * Flexy Banner (Rp28.000), Flexy Korea (Rp51.000), cutting stiker Oracal (Rp80), dan Gold (Rp90);
+         * bahan lain sama dengan Desa (dikonfirmasi mitra).
+         *
+         * Bahan: [nama, harga Desa, harga Kota, aktif]. Produk tanpa bahan tampil di katalog
+         * tanpa kalkulator estimasi (tombol Tanya Admin) karena cara hitungnya di luar
+         * rumus per m², per cm², dan per kotak.
+         */
         $catalog = [
             'Spanduk' => [
-                'description' => 'Spanduk dan banner untuk promosi usaha, acara, sekolah, dan desa.',
+                'description' => 'Spanduk dan banner outdoor untuk promosi usaha, acara, sekolah, dan desa.',
                 'products' => [
                     [
-                        'name' => 'Spanduk Flexi',
+                        'name' => 'Spanduk Banner Outdoor',
                         'unit' => 'm2',
+                        'rounding' => 0.5,
                         'featured' => true,
-                        'description' => 'Spanduk cetak full color untuk promosi usaha, acara, dan kegiatan sekolah atau desa.',
-                        'specification' => "Cetak full color\nFinishing mata ayam di setiap sudut\nResolusi cetak 720 dpi",
-                        'materials' => [['Flexi 280 gr', 28000, 25000], ['Flexi 340 gr', 33000, 30000], ['Korcin', 44000, 40000], ['Albatros', 60000, 55000, false]],
-                    ],
-                    [
-                        'name' => 'Spanduk Kain',
-                        'unit' => 'm2',
-                        'description' => 'Spanduk berbahan kain yang ringan dan mudah dilipat.',
-                        'specification' => "Cetak sublim\nJahit tepi",
-                        'materials' => [['Kain Satin', 50000, 45000], ['Kain Taslan', 55000, 50000]],
+                        'description' => 'Spanduk dan banner cetak outdoor untuk promosi usaha, acara, dan kegiatan sekolah atau desa.',
+                        'specification' => "Harga dihitung per meter persegi\nUkuran dibulatkan ke atas ke kelipatan 0,5 m\nMata ayam di setiap pojok sudah termasuk\nTambahan mata ayam Rp2.000 per titik\nJasa desain mulai Rp25.000 – Rp50.000",
+                        'materials' => [
+                            ['Flexy Banner', 25000, 28000],
+                            ['Flexy Korea', 48000, 51000],
+                            ['Cloth Banner', 65000, 65000],
+                            ['Vinil Outdoor', 65000, 65000],
+                            ['One Way Outdoor', 120000, 120000],
+                        ],
                     ],
                 ],
             ],
             'Stiker' => [
-                'description' => 'Stiker label produk, kemasan, dan dekorasi.',
+                'description' => 'Cutting stiker dan stiker cetak untuk label, kemasan, dan dekorasi.',
                 'products' => [
                     [
-                        'name' => 'Stiker Vinyl',
+                        'name' => 'Cutting Stiker',
                         'unit' => 'cm2',
+                        'min' => 5000,
                         'featured' => true,
-                        'description' => 'Stiker vinyl tahan air untuk label produk dan kemasan.',
-                        'specification' => "Tahan air\nBisa potong sesuai bentuk (cutting)",
-                        'materials' => [['Vinyl Glossy', 7, 6], ['Vinyl Doff', 8, 7], ['Vinyl Chromo', 6, 5]],
+                        'description' => 'Stiker potong (cutting) sesuai bentuk untuk kaca, kendaraan, dan dekorasi.',
+                        'specification' => "Harga dihitung per sentimeter persegi\nHarga minimal Rp5.000 per buah\nUkuran yang terlalu kecil tidak terbaca mesin cutting",
+                        'materials' => [['Oracal', 65, 80], ['Gold', 75, 90]],
                     ],
                     [
-                        'name' => 'Stiker Transparan',
+                        'name' => 'Stiker Ritrama',
                         'unit' => 'cm2',
-                        'visible' => false,
-                        'description' => 'Stiker bening untuk kaca dan kemasan transparan.',
-                        'specification' => 'Bahan transparan, cetak full color',
-                        'materials' => [['Transparan Glossy', 9, 8], ['Transparan Doff', 10, 9]],
+                        'min' => 5000,
+                        'description' => 'Stiker cetak berbahan Ritrama untuk label, kemasan, dan dekorasi.',
+                        'specification' => "Harga dihitung per sentimeter persegi\nHarga minimal Rp5.000 per buah\nContoh: 10 cm × 5 cm = 50 cm² × Rp190 = Rp9.500",
+                        'materials' => [['Ritrama', 190, 190]],
+                    ],
+                    [
+                        'name' => 'Stiker Cetak A3',
+                        'unit' => 'cm2',
+                        'description' => 'Stiker cetak ukuran A3 untuk label produk dan kemasan, dihitung per lembar.',
+                        'specification' => "Stiker Bontak Rp6.000 per lembar A3, lebih dari 5 lembar Rp5.000 per lembar\nStiker Vinyl atau Transparan Rp10.000 per lembar A3, lebih dari 5 lembar Rp8.000 per lembar\nHarga dihitung per lembar oleh admin",
+                        'materials' => [],
                     ],
                 ],
             ],
             'Reklame' => [
-                'description' => 'Papan reklame dan papan nama usaha.',
+                'description' => 'Neon box, huruf timbul, dan plang nama untuk toko, kantor, dan instansi.',
                 'products' => [
                     [
-                        'name' => 'Papan Reklame',
+                        'name' => 'Neon Box Kotak',
                         'unit' => 'cm2',
+                        'rounding' => 50,
                         'featured' => true,
-                        'description' => 'Papan reklame untuk toko, kantor, dan instansi.',
-                        'specification' => "Rangka besi hollow\nCetak full color",
-                        'materials' => [['Akrilik 3 mm', 17, 15], ['ACP', 22, 20], ['Plat Galvanis', 20, 18]],
+                        'description' => 'Neon box berbentuk kotak untuk papan nama toko dan usaha.',
+                        'specification' => "Backlite Rp1.900.000 per meter persegi\nAkrilik Rp2.600.000 per meter persegi\nIsi ukuran dalam sentimeter\nUkuran dibulatkan ke atas ke kelipatan 50 cm",
+                        'materials' => [['Backlite', 190, 190], ['Akrilik', 260, 260]],
+                    ],
+                    [
+                        'name' => 'Neon Box Bulat',
+                        'unit' => 'cm2',
+                        'description' => 'Neon box berbentuk bulat berbahan akrilik dengan ukuran standar.',
+                        'specification' => "Diameter 60 cm Rp1.600.000\nDiameter 80 cm Rp1.900.000\nDiameter 100 cm Rp2.200.000\nDiameter 120 cm Rp2.500.000",
+                        'materials' => [],
+                    ],
+                    [
+                        'name' => 'Huruf Timbul',
+                        'unit' => 'cm2',
+                        'description' => 'Huruf timbul untuk nama toko, kantor, dan instansi.',
+                        'specification' => "Dihitung per sentimeter tinggi huruf\nDengan lampu Rp14.000 per cm\nTanpa lampu mulai Rp10.000 per cm\nBelum termasuk pengecatan",
+                        'materials' => [],
+                    ],
+                    [
+                        'name' => 'Plang Nama',
+                        'unit' => 'cm2',
+                        'description' => 'Plang nama berbahan plat lengkap dengan tiang.',
+                        'specification' => "Ukuran standar 60 × 90 cm Rp750.000 sudah termasuk tiang\nUkuran lebih besar bertambah bertahap Rp150.000",
+                        'materials' => [],
                     ],
                 ],
             ],
@@ -74,15 +114,19 @@ class CatalogSeeder extends Seeder
                         'name' => 'Kartu Nama',
                         'unit' => 'box',
                         'featured' => true,
-                        'description' => 'Kartu nama cetak dua sisi untuk pribadi dan usaha.',
-                        'specification' => "Isi 100 lembar per kotak\nUkuran 9 × 5,5 cm",
-                        'materials' => [['Art Carton 260 gr', 38000, 35000], ['Art Carton 310 gr', 43000, 40000], ['Linen', 55000, 50000]],
+                        'description' => 'Kartu nama cetak satu atau dua sisi untuk pribadi dan usaha.',
+                        'specification' => "Harga dihitung per kotak\nIsi 100 lembar per kotak\nTersedia cetak 1 sisi dan 2 sisi\nBisa memakai desain sendiri atau jasa desain",
+                        'materials' => [
+                            ['1 Sisi Tanpa Desain', 45000, 45000],
+                            ['2 Sisi Tanpa Desain', 50000, 50000],
+                            ['1 Sisi + Desain', 55000, 55000],
+                            ['2 Sisi + Desain', 65000, 65000],
+                        ],
                     ],
                 ],
             ],
         ];
 
-        // Harga contoh: [nama bahan, harga wilayah Desa, harga wilayah Kota, aktif].
         $desa = PriceRegion::where('name', 'Desa')->value('id');
         $kota = PriceRegion::where('name', 'Kota')->value('id');
 
@@ -99,6 +143,8 @@ class CatalogSeeder extends Seeder
                         'category_id' => $category->id,
                         'name' => $item['name'],
                         'price_unit' => $item['unit'],
+                        'size_rounding' => $item['rounding'] ?? null,
+                        'min_unit_price' => $item['min'] ?? null,
                         'description' => $item['description'],
                         'specification' => $item['specification'],
                         'is_visible' => $item['visible'] ?? true,
