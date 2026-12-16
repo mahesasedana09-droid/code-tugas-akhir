@@ -18,7 +18,7 @@
     <title>{{ $title }} · Matsu Printing</title>
     <meta name="theme-color" content="#1F3A68">
     <link rel="icon" href="{{ asset('img/logo-mark.png') }}" type="image/png">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=6">
 </head>
 <body>
 <main class="err-page">

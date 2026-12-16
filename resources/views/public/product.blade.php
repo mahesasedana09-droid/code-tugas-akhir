@@ -20,6 +20,9 @@
     <div class="detail">
         <div>
             <x-product-media :product="$product" class="media card" />
+            @if ($product->image)
+                <div class="zoom-hint">Klik foto untuk melihat ukuran penuh</div>
+            @endif
             @if ($product->image && $product->image_credit)
                 <div class="img-credit">{{ $product->image_credit }}</div>
             @endif
@@ -36,6 +39,17 @@
                 </div>
             @endif
         </div>
+        @if ($product->image)
+            <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto {{ $product->name }}">
+                <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Tutup">&times;</button>
+                @if ($product->images->isNotEmpty())
+                    <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Foto sebelumnya">&#8249;</button>
+                    <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Foto berikutnya">&#8250;</button>
+                @endif
+                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                <div class="lb-count"></div>
+            </div>
+        @endif
 
         <div class="detail-body">
             <span class="badge">{{ $product->category->name }}</span>

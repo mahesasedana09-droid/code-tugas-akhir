@@ -213,6 +213,41 @@
         });
     });
 
+    /* ---------- Lightbox: foto produk tampil utuh saat diklik ---------- */
+    var lightbox = document.getElementById('lightbox');
+    var mainImg = document.querySelector('.detail .media img');
+    if (lightbox && mainImg) {
+        var lbImg = lightbox.querySelector('img');
+        var lbCount = lightbox.querySelector('.lb-count');
+        var thumbs = $$('[data-gallery-src]');
+        var srcs = thumbs.length ? thumbs.map(function (t) { return t.dataset.gallerySrc; }) : [mainImg.getAttribute('src')];
+        var index = 0;
+        var show = function (i) {
+            index = (i + srcs.length) % srcs.length;
+            lbImg.src = srcs[index];
+            lbCount.textContent = srcs.length > 1 ? (index + 1) + ' / ' + srcs.length : '';
+        };
+        var close = function () { lightbox.classList.remove('open'); document.body.style.overflow = ''; };
+        mainImg.addEventListener('click', function () {
+            var i = srcs.indexOf(mainImg.getAttribute('src'));
+            show(i < 0 ? 0 : i);
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        lightbox.addEventListener('click', function (e) {
+            var action = e.target.dataset ? e.target.dataset.lb : null;
+            if (action === 'prev') show(index - 1);
+            else if (action === 'next') show(index + 1);
+            else if (e.target !== lbImg) close();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft' && srcs.length > 1) show(index - 1);
+            else if (e.key === 'ArrowRight' && srcs.length > 1) show(index + 1);
+        });
+    }
+
     /* ---------- Jumlah foto tambahan yang dipilih ---------- */
     $$('input[type=file][data-count]').forEach(function (input) {
         input.addEventListener('change', function () {
