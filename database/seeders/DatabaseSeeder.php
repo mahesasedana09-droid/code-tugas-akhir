@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             OutletSeeder::class,
             AdminSeeder::class,
             CatalogSeeder::class,
+            ProductImageSeeder::class,
         ]);
     }
 }

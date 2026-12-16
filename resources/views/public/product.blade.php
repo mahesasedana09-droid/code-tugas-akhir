@@ -18,7 +18,12 @@
 @section('content')
 <div class="container detail-wrap">
     <div class="detail">
-        <x-product-media :product="$product" class="media card" />
+        <div>
+            <x-product-media :product="$product" class="media card" />
+            @if ($product->image && $product->image_credit)
+                <div class="img-credit">{{ $product->image_credit }}</div>
+            @endif
+        </div>
 
         <div class="detail-body">
             <span class="badge">{{ $product->category->name }}</span>

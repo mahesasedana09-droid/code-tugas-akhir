@@ -70,6 +70,8 @@ class ProductController extends Controller
         if ($image = $this->storeImage($request)) {
             $this->deleteImage($product);
             $data['image'] = $image;
+            // Foto baru milik Matsu Printing sendiri, kredit foto contoh tidak berlaku lagi.
+            $data['image_credit'] = null;
         }
 
         $product->update($data);

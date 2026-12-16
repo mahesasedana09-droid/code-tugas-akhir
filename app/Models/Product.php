@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['category_id', 'name', 'slug', 'price_unit', 'size_rounding', 'min_unit_price', 'description', 'specification', 'image', 'is_visible', 'is_featured'])]
+#[Fillable(['category_id', 'name', 'slug', 'price_unit', 'size_rounding', 'min_unit_price', 'description', 'specification', 'image', 'image_credit', 'is_visible', 'is_featured'])]
 class Product extends Model
 {
     public const UNITS = [
