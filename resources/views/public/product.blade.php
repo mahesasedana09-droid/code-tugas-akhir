@@ -23,6 +23,18 @@
             @if ($product->image && $product->image_credit)
                 <div class="img-credit">{{ $product->image_credit }}</div>
             @endif
+            @if ($product->image && $product->images->isNotEmpty())
+                <div class="gallery">
+                    <div class="gallery-title">Contoh hasil pengerjaan kami</div>
+                    <div class="gallery-row">
+                        @foreach (collect([$product->imageUrl()])->concat($product->images->map->url()) as $url)
+                            <button type="button" class="gallery-thumb @if ($loop->first) on @endif" data-gallery-src="{{ $url }}" aria-label="Lihat foto {{ $loop->iteration }}">
+                                <img src="{{ $url }}" alt="{{ $product->name }} {{ $loop->iteration }}" loading="lazy">
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
 
         <div class="detail-body">

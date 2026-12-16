@@ -23,7 +23,7 @@
     <link rel="icon" href="{{ asset('img/logo-mark.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=5">
 </head>
 <body>
 <div class="site">
@@ -84,6 +84,6 @@
         <a href="{{ $waAdmin }}" target="_blank" rel="noopener"><x-icon name="phone" />Kontak</a>
     </nav>
 </div>
-<script src="{{ asset('js/app.js') }}?v=4"></script>
+<script src="{{ asset('js/app.js') }}?v=5"></script>
 </body>
 </html>

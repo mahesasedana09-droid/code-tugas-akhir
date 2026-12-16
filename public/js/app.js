@@ -204,6 +204,23 @@
         });
     });
 
+    /* ---------- Galeri contoh hasil di detail produk ---------- */
+    $$('[data-gallery-src]').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+            var main = document.querySelector('.detail .media img');
+            if (main) main.src = thumb.dataset.gallerySrc;
+            $$('[data-gallery-src]').forEach(function (t) { t.classList.toggle('on', t === thumb); });
+        });
+    });
+
+    /* ---------- Jumlah foto tambahan yang dipilih ---------- */
+    $$('input[type=file][data-count]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            var info = document.getElementById(input.dataset.count);
+            if (info) info.textContent = input.files.length ? input.files.length + ' foto dipilih' : 'Klik untuk menambah foto (bisa pilih beberapa)';
+        });
+    });
+
     /* ---------- Kirim otomatis saat pilihan berubah ---------- */
     $$('select[data-autosubmit]').forEach(function (select) {
         select.addEventListener('change', function () { select.form.submit(); });

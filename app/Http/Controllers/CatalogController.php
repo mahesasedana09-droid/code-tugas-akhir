@@ -37,7 +37,7 @@ class CatalogController extends Controller
     {
         abort_unless($product->is_visible, 404);
 
-        $product->load(['category', 'activeMaterials']);
+        $product->load(['category', 'activeMaterials', 'images']);
         $outlets = Outlet::query()->whereNotNull('price_region_id')->orderBy('price_region_id')->orderBy('id')->get();
 
         return view('public.product', compact('product', 'outlets'));

@@ -99,6 +99,28 @@
             </label>
             @error('image')<div class="emsg"><x-icon name="alert" :size="13" /> {{ $message }}</div>@enderror
 
+            <span class="panel-title" style="display:block;margin-top:20px">Contoh hasil (foto tambahan)</span>
+            <div class="hint" style="margin-top:4px">Foto hasil pengerjaan yang tampil di bawah foto utama pada halaman detail produk, agar pelanggan punya gambaran.</div>
+            @if ($isEdit && $product->images->isNotEmpty())
+                <div class="gal-admin">
+                    @foreach ($product->images as $photo)
+                        <label class="gal-item">
+                            <img src="{{ $photo->url() }}" alt="Foto tambahan {{ $loop->iteration }}" loading="lazy">
+                            <span><input type="checkbox" name="delete_images[]" value="{{ $photo->id }}"> Hapus</span>
+                        </label>
+                    @endforeach
+                </div>
+            @endif
+            <label class="upload">
+                <x-icon name="upload" :size="22" />
+                <span id="gallery-info">Klik untuk menambah foto (bisa pilih beberapa)</span><br>
+                <span style="font-size:11.5px">JPG atau PNG, maksimal 2 MB per foto, 10 foto sekali unggah</span>
+                <input type="file" name="gallery[]" accept="image/jpeg,image/png" multiple data-count="gallery-info">
+            </label>
+            @foreach (['gallery', 'gallery.*'] as $key)
+                @error($key)<div class="emsg"><x-icon name="alert" :size="13" /> {{ $message }}</div>@enderror
+            @endforeach
+
             <div class="form-actions" style="margin-top:auto;padding-top:18px">
                 <a href="{{ route('admin.produk.index') }}" class="btn bg">Batal</a>
                 <button type="submit" class="btn bp"><x-icon name="check" :size="17" /> {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Produk' }}</button>

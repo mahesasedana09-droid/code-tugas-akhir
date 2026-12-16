@@ -114,6 +114,12 @@ class Product extends Model
         return $min === null ? null : (float) $min;
     }
 
+    /** Foto tambahan (galeri) sesuai urutan. */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('sort_order')->orderBy('id');
+    }
+
     public function imageUrl(): ?string
     {
         return $this->image ? asset('uploads/produk/'.$this->image) : null;

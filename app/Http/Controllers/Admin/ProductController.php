@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -49,6 +51,7 @@ class ProductController extends Controller
         $data['image'] = $this->storeImage($request);
 
         $product = Product::create($data);
+        $this->storeGallery($request, $product);
 
         return redirect()->route('admin.bahan.index', ['produk' => $product->id])
             ->with('success', 'Produk berhasil ditambahkan. Silakan tambahkan pilihan bahan dan harganya.');
@@ -76,12 +79,23 @@ class ProductController extends Controller
 
         $product->update($data);
 
+        // Foto tambahan yang dicentang untuk dihapus, hanya milik produk ini.
+        $product->images()->whereIn('id', (array) $request->input('delete_images', []))->get()
+            ->each(function (ProductImage $photo) {
+                File::delete(public_path('uploads/produk/'.$photo->image));
+                $photo->delete();
+            });
+        $this->storeGallery($request, $product);
+
         return redirect()->route('admin.produk.index')->with('success', 'Produk berhasil diperbarui');
     }
 
     public function destroy(Product $product): RedirectResponse
     {
         $this->deleteImage($product);
+        foreach ($product->images as $photo) {
+            File::delete(public_path('uploads/produk/'.$photo->image));
+        }
         $product->delete();
 
         return back()->with('success', 'Produk berhasil dihapus');
@@ -107,7 +121,15 @@ class ProductController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
             'specification' => ['nullable', 'string', 'max:2000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'gallery' => ['nullable', 'array', 'max:10'],
+            'gallery.*' => ['image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'delete_images' => ['nullable', 'array'],
+            'delete_images.*' => ['integer'],
         ], [
+            'gallery.max' => 'Maksimal 10 foto tambahan sekali unggah.',
+            'gallery.*.max' => 'Ukuran tiap foto tambahan maksimal 2 MB.',
+            'gallery.*.mimes' => 'Foto tambahan harus berformat JPG atau PNG.',
+            'gallery.*.image' => 'Foto tambahan harus berupa gambar.',
             'image.max' => 'Ukuran gambar maksimal 2 MB.',
             'image.mimes' => 'Gambar harus berformat JPG atau PNG.',
         ], [
@@ -119,7 +141,7 @@ class ProductController extends Controller
             'image' => 'gambar produk',
         ]);
 
-        unset($data['image']);
+        unset($data['image'], $data['gallery'], $data['delete_images']);
         // Kartu nama (per kotak) tidak memiliki ukuran sehingga tidak memakai pembulatan.
         $data['size_rounding'] = $data['price_unit'] === 'box' ? null : ($data['size_rounding'] ?? null);
         $data['min_unit_price'] = $data['price_unit'] === 'box' ? null : ($data['min_unit_price'] ?? null);
@@ -134,11 +156,21 @@ class ProductController extends Controller
 
     private function storeImage(Request $request): ?string
     {
-        if (! $request->hasFile('image')) {
-            return null;
-        }
+        return $request->hasFile('image') ? $this->storeFile($request->file('image')) : null;
+    }
 
-        $file = $request->file('image');
+    /** Menyimpan foto tambahan (galeri) di urutan setelah foto yang sudah ada. */
+    private function storeGallery(Request $request, Product $product): void
+    {
+        $order = (int) $product->images()->max('sort_order');
+
+        foreach ((array) $request->file('gallery', []) as $file) {
+            $product->images()->create(['image' => $this->storeFile($file), 'sort_order' => ++$order]);
+        }
+    }
+
+    private function storeFile(UploadedFile $file): string
+    {
         $directory = public_path('uploads/produk');
         $name = Str::random(20);
 
