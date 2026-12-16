@@ -16,6 +16,6 @@ class ProductImage extends Model
 
     public function url(): string
     {
-        return asset('uploads/produk/'.$this->image);
+        return Product::photoUrl($this->image);
     }
 }

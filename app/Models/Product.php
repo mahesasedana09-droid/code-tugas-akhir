@@ -122,6 +122,14 @@ class Product extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image ? asset('uploads/produk/'.$this->image) : null;
+        return $this->image ? self::photoUrl($this->image) : null;
+    }
+
+    /** URL foto produk; waktu ubah berkas ikut disertakan agar foto yang diganti tidak tertahan cache browser. */
+    public static function photoUrl(string $name): string
+    {
+        $path = public_path('uploads/produk/'.$name);
+
+        return asset('uploads/produk/'.$name).(is_file($path) ? '?v='.filemtime($path) : '');
     }
 }

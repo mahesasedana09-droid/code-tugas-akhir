@@ -54,36 +54,40 @@ class FotoContohProdukTest extends TestCase
             }
         }
 
-        $spanduk = Product::where('slug', 'spanduk-banner-outdoor')->first();
-        $this->get('/produk/'.$spanduk->slug)->assertOk()
-            ->assertSee('uploads/produk/'.$spanduk->image, false)
-            ->assertSee('Plan It Green Printing, Flickr, CC BY 2.0')
+        $kartu = Product::where('slug', 'kartu-nama')->first();
+        $this->get('/produk/'.$kartu->slug)->assertOk()
+            ->assertSee('uploads/produk/'.$kartu->image, false)
+            ->assertSee('Sean MacEntee, Flickr, CC BY 2.0')
             ->assertDontSee('Contoh hasil pengerjaan kami');
-        $this->get('/katalog')->assertSee('uploads/produk/'.$spanduk->image, false);
+        $this->get('/katalog')->assertSee('uploads/produk/'.$kartu->image, false);
     }
 
     public function test_foto_asli_jadi_foto_utama_dan_sisanya_galeri_contoh_hasil(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        foreach (['cutting-stiker' => 2, 'huruf-timbul' => 3, 'neon-box-kotak' => 4, 'plang-nama' => 7] as $slug => $jumlah) {
+        foreach (['spanduk-banner-outdoor' => 1, 'cutting-stiker' => 3, 'huruf-timbul' => 5, 'neon-box-kotak' => 4, 'neon-box-bulat' => 2, 'plang-nama' => 7] as $slug => $jumlah) {
             $produk = Product::where('slug', $slug)->first();
             $this->assertSame('asli-'.$slug.'-01.jpg', $produk->image);
             $this->assertNull($produk->image_credit);
             $this->assertCount($jumlah - 1, $produk->images);
 
-            $halaman = $this->get('/produk/'.$slug)->assertOk()
-                ->assertSee('Contoh hasil pengerjaan kami')
-                ->assertDontSee('Foto contoh:');
+            $halaman = $this->get('/produk/'.$slug)->assertOk()->assertDontSee('Foto contoh:');
+            if ($jumlah > 1) {
+                $halaman->assertSee('Contoh hasil pengerjaan kami');
+            }
             foreach ($produk->images as $foto) {
                 $this->assertFileExists(public_path('uploads/produk/'.$foto->image));
                 $halaman->assertSee($foto->url(), false);
             }
         }
 
-        // Seeder dijalankan ulang tidak menggandakan galeri.
+        // Seeder dijalankan ulang tidak menggandakan galeri dan tidak membuang galeri unggahan admin.
+        $plang = Product::where('slug', 'plang-nama')->first();
+        $plang->images()->create(['image' => 'unggahan-admin.jpg', 'sort_order' => 99]);
         $this->seed(ProductImageSeeder::class);
-        $this->assertSame(6, Product::where('slug', 'plang-nama')->first()->images()->count());
+        $this->assertSame(7, $plang->images()->count());
+        $this->assertTrue($plang->images()->where('image', 'unggahan-admin.jpg')->exists());
     }
 
     public function test_admin_dapat_menambah_dan_menghapus_foto_contoh_hasil(): void

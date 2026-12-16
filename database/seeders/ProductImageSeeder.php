@@ -17,10 +17,8 @@ class ProductImageSeeder extends Seeder
 {
     /** slug produk => kredit foto (wajib dicantumkan sesuai lisensi CC BY). */
     public const PHOTOS = [
-        'spanduk-banner-outdoor' => 'Plan It Green Printing, Flickr, CC BY 2.0',
         'stiker-ritrama' => 'StickerGiant, Flickr, CC BY 2.0',
         'stiker-cetak-a3' => 'StickerGiant, Flickr, CC BY 2.0',
-        'neon-box-bulat' => 'Coastal Creative Printing, Flickr, CC BY 2.0',
         'kartu-nama' => 'Sean MacEntee, Flickr, CC BY 2.0',
     ];
 
@@ -48,8 +46,9 @@ class ProductImageSeeder extends Seeder
     }
 
     /**
-     * Memasang foto asli bila produk belum punya foto atau masih memakai foto contoh,
-     * dan galerinya masih kosong, sehingga unggahan admin tidak tertimpa.
+     * Memasang foto asli: foto pertama jadi foto utama dan sisanya galeri. Dijalankan ulang
+     * akan menyamakan foto bawaan dengan isi folder, sedangkan foto utama dan galeri yang
+     * diunggah admin sendiri tidak disentuh.
      */
     private function seedRealPhotos(string $slug, string $directory, string $target): void
     {
@@ -59,24 +58,37 @@ class ProductImageSeeder extends Seeder
             ->sortBy(fn ($file) => $file->getFilename())
             ->values();
 
-        $usesSample = ! $product?->image || str_starts_with($product->image, 'contoh-');
-        if (! $product || $files->isEmpty() || ! $usesSample || $product->images()->exists()) {
+        if (! $product || $files->isEmpty()) {
             return;
         }
 
-        if ($product->image) {
+        $seeded = fn (?string $name) => $name === null || str_starts_with($name, 'contoh-') || str_starts_with($name, 'asli-');
+        $replaceMain = $seeded($product->image);
+
+        if ($replaceMain && $product->image) {
             File::delete($target.'/'.$product->image);
         }
 
+        // Galeri bawaan lama dibuang dulu, galeri unggahan admin tetap.
+        $product->images()->where('image', 'like', 'asli-%')->get()->each(function ($photo) use ($target) {
+            File::delete($target.'/'.$photo->image);
+            $photo->delete();
+        });
+
         foreach ($files as $i => $file) {
             $name = 'asli-'.$slug.'-'.str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT).'.'.strtolower($file->getExtension());
-            File::copy($file->getPathname(), $target.'/'.$name);
 
             if ($i === 0) {
-                $product->update(['image' => $name, 'image_credit' => null]);
-            } else {
-                $product->images()->create(['image' => $name, 'sort_order' => $i]);
+                if ($replaceMain) {
+                    File::copy($file->getPathname(), $target.'/'.$name);
+                    $product->update(['image' => $name, 'image_credit' => null]);
+                }
+
+                continue;
             }
+
+            File::copy($file->getPathname(), $target.'/'.$name);
+            $product->images()->create(['image' => $name, 'sort_order' => $i]);
         }
     }
 }
