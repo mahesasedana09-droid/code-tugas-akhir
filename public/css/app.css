@@ -145,6 +145,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 
 .detail-wrap{padding:0}
 .detail{display:grid;gap:0}
+.detail>*{min-width:0}
 .detail .media{height:auto;aspect-ratio:4/3}
 .detail .media img{cursor:zoom-in}
 .zoom-hint{font-size:11px;color:var(--mu);padding:4px 16px 0}
